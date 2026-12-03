@@ -1,3 +1,4 @@
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![make.fun](https://img.shields.io/badge/made%20for-make.fun-teal)](https://make.fun) [![three.js](https://img.shields.io/badge/3D-three.js-049cd8)](https://threejs.org) [![Build](https://img.shields.io/badge/entry-ORBITLEX-success)]()
 # ORBITLEX
 
 A 3D word game for the make.fun competition *"Build a Word Game People Want to Play"*.
