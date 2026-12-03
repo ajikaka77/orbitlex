@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ORBITLEX — a word game on a globe</title>
+<link rel="stylesheet" href="./src/style.css" />
+<!-- three.js is vendored locally; the module internally imports ./three.core.min.js
+     which sits beside it — never fetched over the network. -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three/three.module.min.js"
+  }
+}
+</script>
+</head>
+<body>
+  <div id="game">
+    <canvas id="globe-canvas"></canvas>
+
+    <!-- HUD (overlaid on the canvas) -->
+    <div id="hud">
+      <div id="hud-top">
+        <div id="score-block" class="hud-panel">
+          <span class="hud-label">SCORE</span>
+          <span id="score" class="hud-value">0</span>
+        </div>
+        <div id="combo-block" class="hud-panel">
+          <span class="hud-label">COMBO</span>
+          <span id="combo" class="hud-value">x1</span>
+        </div>
+        <div id="words-block" class="hud-panel">
+          <span class="hud-label">WORDS</span>
+          <span id="words-done" class="hud-value">0 / 10</span>
+        </div>
+      </div>
+
+      <div id="word-row">
+        <div id="word-slots"></div>
+        <div id="time-ring-wrap">
+          <svg id="time-ring" viewBox="0 0 100 100" aria-hidden="true">
+            <circle class="ring-bg" cx="50" cy="50" r="46"></circle>
+            <circle class="ring-fg" cx="50" cy="50" r="46"></circle>
+          </svg>
+          <span id="time-text">150</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Overlay screens: start / end (main.js toggles visibility) -->
+    <div id="screens">
+      <div id="screen-start" class="screen">
+        <div class="panel">
+          <h1 class="wordmark">ORBITLEX</h1>
+          <p class="tagline">a word game on a spinning globe</p>
+          <div class="howto">
+            <p><b>How to play</b> — spell the target words on the HUD by pressing letter keys. The nearest glowing node with that letter lights up and fires a beam to the slot.</p>
+            <p><b>The twist</b> — <span class="bonus">ORBIT x2</span>: capture from the facing hemisphere for double points. Far-side captures still count but cost you 3 seconds.</p>
+            <p><b>Controls</b> — <kbd>A</kbd>–<kbd>Z</kbd> capture letters · drag to spin the globe · wheel to zoom · <kbd>Enter</kbd> start/restart · <kbd>R</kbd> restart.</p>
+          </div>
+          <p class="prompt">Press <kbd>Enter</kbd> to start</p>
+        </div>
+      </div>
+      <div id="screen-end" class="screen hidden">
+        <div class="panel">
+          <h2 class="wordmark small">ORBITLEX</h2>
+          <h3>Round over</h3>
+          <div id="breakdown"></div>
+          <p class="prompt">Press <kbd>Enter</kbd> to play again</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
